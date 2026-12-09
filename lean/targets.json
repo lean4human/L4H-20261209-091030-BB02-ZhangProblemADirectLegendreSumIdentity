@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-091030-BB02-ZhangProblemADirectLegendreSumIdentity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Give a direct elementary proof of Zhang’s equation (1) for every odd prime $p$.\n\n$$\n\\left(\\frac{-1}{p}\\right)\\sum_{c=1}^{p-1}\\left(\\frac{c^3+c^2+c}{p}\\right)-\\sum_{b=1}^{p-1}\\left(\\frac{(b^2+1)(b^2+4b+1)}{p}\\right)=2\n$$",
+          "title": "Wenpeng Zhang’s Problem (A) on a direct proof of the cubic–quartic Legendre character-sum identity",
+          "value": "The identity expresses a quartic Legendre sum in terms of a cubic sum and a correction of two. A direct elementary proof explains this relation using arithmetic over the prime field."
+        },
+        "zh": {
+          "statement": "对每个奇素数 $p$，给出张文鹏式（1）的直接初等证明。\n\n$$\n\\left(\\frac{-1}{p}\\right)\\sum_{c=1}^{p-1}\\left(\\frac{c^3+c^2+c}{p}\\right)-\\sum_{b=1}^{p-1}\\left(\\frac{(b^2+1)(b^2+4b+1)}{p}\\right)=2\n$$",
+          "title": "张文鹏问题 (A) 关于三次与四次勒让德特征和恒等式的直接初等证明",
+          "value": "该恒等式将四次多项式的勒让德特征和表示为带符号因子的三次特征和减二。直接初等证明用素数域上的运算解释这个关系。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Wenpeng Zhang"
+        ],
+        "locator": "arXiv:2506.17235v1, §1, printed and PDF p. 3, corollary equation (1) and Problem (A). The preceding sentence quantifies over every odd prime p.",
+        "path": "README.md",
+        "prior_credit": "Wenpeng Zhang posed Problem (A) in the 2025 preprint after deriving equation (1) via fourth-power moments. The pinned TrureTuring Problem (B) dossier attributes a subsequent direct elementary proof of (1) to Nica, On quadratic character sums over quartics, arXiv:2507.09991v1, Example 5.3.",
+        "revision": "f3bbd06d457e60397b090c68b7e798723981025c",
+        "sha256": "dd832251aa83a411bbe53f08dc2f1198715ce9c1e7fc13d78c8e7619cdb206dc"
+      },
+      "state": "preparing",
+      "target_digest": "1f13ae327f75a95d7d3b017e0d5590e9dcced99818257a293ec420ad22db7c7c"
+    }
+  }
 }
