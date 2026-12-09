@@ -24,6 +24,30 @@
           "value": "该恒等式将四次多项式的勒让德特征和表示为带符号因子的三次特征和减二。直接初等证明用素数域上的运算解释这个关系。"
         }
       },
+      "review": {
+        "boundary_cases": "The least prime covered is 3. At 3 the unscaled cubic and quartic sums are both −1, and χ(−1) is −1, yielding 2. Each index range starts at 1 and ends at p−1.",
+        "correspondence": {
+          "conclusion": "The product of the symbol at −1 with the cubic sum, minus the quartic sum, equals the integer 2.",
+          "correspondence": "The two Lean definitions use Finset.Ico 1 p and the respective polynomials from equation (1). The target combines them using legendreSym p (-1) in the exact order printed in the corollary.",
+          "definitions": "The Legendre symbol is the quadratic character of the prime field extended by zero. Both finite sums use the integer representatives 1 through p−1 and evaluate the displayed cubic and quartic with integer coefficients.",
+          "hypotheses": "Each p is an odd prime, implemented as Nat.Prime together with p ≠ 2. Both sums and the symbol at −1 use that same p.",
+          "reviewer": "site-review-4VGkxI_WGy0gmXyXX0ZHV2-dBzr59YsFyy1Ptd86mbc",
+          "scope": "The frozen proposition registers the truth of equation (1). Problem (A) asks for a direct elementary proof and the frozen manuscript retains that obligation in prose. Problems (B), (C), and (D) ask different questions about equation (2).",
+          "source_statement": "Wenpeng Zhang, Some interesting number theory problems, arXiv:2506.17235v1, §1, printed and PDF p. 3, corollary equation (1) and Problem (A). Page 2 introduces the Legendre symbol."
+        },
+        "dependencies": "The review uses Zhang’s equations and Problem (A) on pp. 2–3 and Mathlib’s natural Finset.Ico and integer Legendre symbol. No moment theorem is a premise of the registered equality.",
+        "domains": "The outer modulus and the two interval indices are natural numbers. The arguments to legendreSym and the values of the sums and final equality are integers.",
+        "evidence": {
+          "audit_sha256": "a9a77beb25ba3572ccd08a1b3077a40db48e5cf6e53abf540f694f1ee12c4b8d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1bc5a8e8e8a9b4ba0e516c24085ba411b305fd526d08a1b0a60dc13cb027e6df"
+        },
+        "nonvacuity": "The prime 3 gives an admissible modulus and contributes two terms to each sum. A polynomial value divisible by p contributes zero even when its index is nonzero.",
+        "preparer": "site-publication-f3bbd06d457e60397b090c68b7e798723981025c",
+        "reviewer": "site-review-4VGkxI_WGy0gmXyXX0ZHV2-dBzr59YsFyy1Ptd86mbc",
+        "source_sha256": "dd832251aa83a411bbe53f08dc2f1198715ce9c1e7fc13d78c8e7619cdb206dc",
+        "target_digest": "1f13ae327f75a95d7d3b017e0d5590e9dcced99818257a293ec420ad22db7c7c"
+      },
       "source": {
         "authors": [
           "Wenpeng Zhang"
@@ -34,7 +58,7 @@
         "revision": "f3bbd06d457e60397b090c68b7e798723981025c",
         "sha256": "dd832251aa83a411bbe53f08dc2f1198715ce9c1e7fc13d78c8e7619cdb206dc"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1f13ae327f75a95d7d3b017e0d5590e9dcced99818257a293ec420ad22db7c7c"
     }
   }
