@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $p$ be any odd prime, including $p=3$.",
+      "id": "odd-prime",
+      "lean_fragment": "∀ (p : ℕ) (hp : p.Prime), p ≠ 2 →\n    haveI : Fact p.Prime := ⟨hp⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each sum runs over the integers from $1$ through $p-1$.",
+      "id": "summation-range",
+      "lean_fragment": "∑ c ∈ Finset.Ico 1 p,\n    legendreSym p (((c : ℤ) ^ 3) + ((c : ℤ) ^ 2) + (c : ℤ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Legendre symbol takes values in $\\{-1,0,1\\}$, with value $0$ on multiples of $p$.",
+      "id": "legendre-symbol",
+      "lean_fragment": "legendreSym p (((c : ℤ) ^ 3) + ((c : ℤ) ^ 2) + (c : ℤ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\sum_{c=1}^{p-1}\\left(\\frac{c^3+c^2+c}{p}\\right)",
+      "id": "cubic-sum",
+      "lean_fragment": "∑ c ∈ Finset.Ico 1 p,\n    legendreSym p (((c : ℤ) ^ 3) + ((c : ℤ) ^ 2) + (c : ℤ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\sum_{b=1}^{p-1}\\left(\\frac{(b^2+1)(b^2+4b+1)}{p}\\right)",
+      "id": "quartic-sum",
+      "lean_fragment": "∑ b ∈ Finset.Ico 1 p,\n    legendreSym p ((((b : ℤ) ^ 2) + 1) * (((b : ℤ) ^ 2) + 4 * (b : ℤ) + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\left(\\frac{-1}{p}\\right)\\sum_{c=1}^{p-1}\\left(\\frac{c^3+c^2+c}{p}\\right)-\\sum_{b=1}^{p-1}\\left(\\frac{(b^2+1)(b^2+4b+1)}{p}\\right)=2",
+      "id": "sign-and-equality",
+      "lean_fragment": "legendreSym p (-1) * ZhangProblemA.firstCharacterSum p -\n        ZhangProblemA.secondCharacterSum p = 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Lean target states the identity. The requirement of a direct elementary argument, avoiding the fourth-power moment formulas, applies to the proof.",
+      "id": "direct-proof-scope",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (p : ℕ) (hp : p.Prime), p ≠ 2 →\n    haveI : Fact p.Prime := ⟨hp⟩\n    legendreSym p (-1) * ZhangProblemA.firstCharacterSum p -\n        ZhangProblemA.secondCharacterSum p = 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f3bbd06d457e60397b090c68b7e798723981025c",
+  "reading": {
+    "en": {
+      "contribution": "The target makes the integer identity precise for every odd prime, including 3. The frozen statement preserves the requirement of a direct elementary argument for the proof.",
+      "credit": "Wenpeng Zhang posed Problem (A) in arXiv:2506.17235v1 after deriving equation (1) by the moment comparison. The fixed TrureTuring Problem (B) dossier attributes a later direct written proof to Nica’s arXiv:2507.09991v1, Example 5.3.",
+      "motivation": "The identity relates cubic and quartic Legendre sums over the nonzero residues. Zhang derives it by comparing two fourth-power moments and asks for a direct elementary argument.",
+      "statement": "Give a direct elementary proof of Zhang’s equation (1) for every odd prime $p$.\n\n$$\n\\left(\\frac{-1}{p}\\right)\\sum_{c=1}^{p-1}\\left(\\frac{c^3+c^2+c}{p}\\right)-\\sum_{b=1}^{p-1}\\left(\\frac{(b^2+1)(b^2+4b+1)}{p}\\right)=2\n$$",
+      "title": "Wenpeng Zhang’s Problem (A) on a direct proof of the cubic–quartic Legendre character-sum identity"
+    },
+    "zh": {
+      "contribution": "Lean 目标精确陈述对全体奇素数成立的整数恒等式，包括最小的奇素数 3。冻结题面保留了证明必须直接且初等的要求。",
+      "credit": "张文鹏在 arXiv:2506.17235v1 用四次矩推出式（1）后提出问题 (A)。固定的 TrureTuring 问题 (B) 档案将后续书面直接证明定位到 Nica 的 arXiv:2507.09991v1 例 5.3。",
+      "motivation": "该恒等式联系非零剩余类上的三次与四次勒让德特征和。张文鹏比较两条四次矩公式得到恒等式，并提出寻找直接初等证明的问题。",
+      "statement": "对每个奇素数 $p$，给出张文鹏式（1）的直接初等证明。\n\n$$\n\\left(\\frac{-1}{p}\\right)\\sum_{c=1}^{p-1}\\left(\\frac{c^3+c^2+c}{p}\\right)-\\sum_{b=1}^{p-1}\\left(\\frac{(b^2+1)(b^2+4b+1)}{p}\\right)=2\n$$",
+      "title": "张文鹏问题 (A) 关于三次与四次勒让德特征和恒等式的直接初等证明"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-091030-BB02-ZhangProblemADirectLegendreSumIdentity",
+  "review_scope": {
+    "boundary_cases": "The least prime covered is 3. At 3 the unscaled cubic and quartic sums are both −1, and χ(−1) is −1, yielding 2. Each index range starts at 1 and ends at p−1.",
+    "correspondence": {
+      "conclusion": "The product of the symbol at −1 with the cubic sum, minus the quartic sum, equals the integer 2.",
+      "correspondence": "The two Lean definitions use Finset.Ico 1 p and the respective polynomials from equation (1). The target combines them using legendreSym p (-1) in the exact order printed in the corollary.",
+      "definitions": "The Legendre symbol is the quadratic character of the prime field extended by zero. Both finite sums use the integer representatives 1 through p−1 and evaluate the displayed cubic and quartic with integer coefficients.",
+      "hypotheses": "Each p is an odd prime, implemented as Nat.Prime together with p ≠ 2. Both sums and the symbol at −1 use that same p.",
+      "reviewer": "site-review-4VGkxI_WGy0gmXyXX0ZHV2-dBzr59YsFyy1Ptd86mbc",
+      "scope": "The frozen proposition registers the truth of equation (1). Problem (A) asks for a direct elementary proof and the frozen manuscript retains that obligation in prose. Problems (B), (C), and (D) ask different questions about equation (2).",
+      "source_statement": "Wenpeng Zhang, Some interesting number theory problems, arXiv:2506.17235v1, §1, printed and PDF p. 3, corollary equation (1) and Problem (A). Page 2 introduces the Legendre symbol."
+    },
+    "dependencies": "The review uses Zhang’s equations and Problem (A) on pp. 2–3 and Mathlib’s natural Finset.Ico and integer Legendre symbol. No moment theorem is a premise of the registered equality.",
+    "domains": "The outer modulus and the two interval indices are natural numbers. The arguments to legendreSym and the values of the sums and final equality are integers.",
+    "nonvacuity": "The prime 3 gives an admissible modulus and contributes two terms to each sum. A polynomial value divisible by p contributes zero even when its index is nonzero.",
+    "preparer": "site-publication-f3bbd06d457e60397b090c68b7e798723981025c",
+    "reviewer": "site-review-4VGkxI_WGy0gmXyXX0ZHV2-dBzr59YsFyy1Ptd86mbc",
+    "source_sha256": "dd832251aa83a411bbe53f08dc2f1198715ce9c1e7fc13d78c8e7619cdb206dc",
+    "target_digest": "1f13ae327f75a95d7d3b017e0d5590e9dcced99818257a293ec420ad22db7c7c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Wenpeng Zhang"
+    ],
+    "locator": "arXiv:2506.17235v1, §1, printed and PDF p. 3, corollary equation (1) and Problem (A). The preceding sentence quantifies over every odd prime p.",
+    "path": "README.md",
+    "prior_credit": "Wenpeng Zhang posed Problem (A) in the 2025 preprint after deriving equation (1) via fourth-power moments. The pinned TrureTuring Problem (B) dossier attributes a subsequent direct elementary proof of (1) to Nica, On quadratic character sums over quartics, arXiv:2507.09991v1, Example 5.3.",
+    "revision": "f3bbd06d457e60397b090c68b7e798723981025c",
+    "sha256": "dd832251aa83a411bbe53f08dc2f1198715ce9c1e7fc13d78c8e7619cdb206dc"
+  },
+  "source_digest": "dd832251aa83a411bbe53f08dc2f1198715ce9c1e7fc13d78c8e7619cdb206dc",
+  "sources": {
+    "README.md": {
+      "sha256": "dd832251aa83a411bbe53f08dc2f1198715ce9c1e7fc13d78c8e7619cdb206dc"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Order.Interval.Finset.Nat\nimport Mathlib.NumberTheory.LegendreSymbol.Basic\n\nopen scoped BigOperators\n\n/-- The first Legendre character sum in Zhang's equation (1). -/\ndef ZhangProblemA.firstCharacterSum (p : ℕ) [Fact p.Prime] : ℤ :=\n  ∑ c ∈ Finset.Ico 1 p,\n    legendreSym p (((c : ℤ) ^ 3) + ((c : ℤ) ^ 2) + (c : ℤ))\n\n/-- The quartic Legendre character sum in Zhang's equation (1). -/\ndef ZhangProblemA.secondCharacterSum (p : ℕ) [Fact p.Prime] : ℤ :=\n  ∑ b ∈ Finset.Ico 1 p,\n    legendreSym p ((((b : ℤ) ^ 2) + 1) * (((b : ℤ) ^ 2) + 4 * (b : ℤ) + 1))\n\n/-- Zhang, Some interesting number theory problems, equation (1), Problem (A). -/\ndef wishpool_target_prop : Prop :=\n  ∀ (p : ℕ) (hp : p.Prime), p ≠ 2 →\n    haveI : Fact p.Prime := ⟨hp⟩\n    legendreSym p (-1) * ZhangProblemA.firstCharacterSum p -\n        ZhangProblemA.secondCharacterSum p = 2\n",
+    "state": "preparing",
+    "target_digest": "1f13ae327f75a95d7d3b017e0d5590e9dcced99818257a293ec420ad22db7c7c"
+  },
+  "target_id": "proposition"
+}

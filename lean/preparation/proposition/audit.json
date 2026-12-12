@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The corollary explicitly includes 3, even though the fourth-power formula on p. 2 assumes p > 3.",
+      "clause": "odd-prime",
+      "conclusion": "Every prime in the stated range satisfies the same integer equation with right side 2.",
+      "definitions": "A natural prime is odd exactly when it is different from 2, since 2 is the only even prime.",
+      "dependencies": "Nat.Prime, the odd-prime condition and Fact p.Prime supply exactly the prime modulus for legendreSym.",
+      "hypotheses": "The binder requires p.Prime and the implication requires p ≠ 2. Fact p.Prime reuses the same proof.",
+      "nonvacuity": "The prime 3 satisfies both hypotheses, and its signed cubic and quartic sums are 1 and −1.",
+      "quantifiers": "The equation is asserted for every positive odd prime, with both sums evaluated at the same p.",
+      "scope_and_credit": "The domain comes from Zhang’s §1 corollary on p. 3 and governs the identity requested in Problem (A).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The range contains p−1 and omits 0 and p. This matters for the quartic because its value at 0 is 1.",
+      "clause": "summation-range",
+      "conclusion": "Both finite sums represent each nonzero residue exactly once, supplying the two terms of equation (1).",
+      "definitions": "Finset.Ico 1 p has inclusive lower endpoint 1 and exclusive upper endpoint p. Casting each index gives its integer value.",
+      "dependencies": "Mathlib’s natural-number Finset.Ico and the integer-valued Finset.sum implement the printed interval for both definitions.",
+      "hypotheses": "Primality and oddness imply p ≥ 3. There are no supplementary bounds on either index.",
+      "nonvacuity": "For p=3 the interval contains exactly 1 and 2, so both sums have two summands.",
+      "quantifiers": "For each admissible p, both local indices independently range over 1 ≤ index < p.",
+      "scope_and_credit": "Zhang’s equation (1) on p. 3 supplies the interval individually in the cubic and quartic sums.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The index 1 at p=3 yields a zero argument modulo 3 in both polynomials and contributes zero to both sums.",
+      "clause": "legendre-symbol",
+      "conclusion": "The symbols, their finite sums and their difference all take values in ℤ, so equation (1) is an integer equality.",
+      "definitions": "Mathlib reduces the integer argument in ZMod p. The value is 0 at zero, 1 on nonzero squares, and −1 on nonsquares.",
+      "dependencies": "The pinned Mathlib LegendreSymbol.Basic definition uses quadraticChar on ZMod p and gives eq_zero_iff and eq_one_iff.",
+      "hypotheses": "The global Fact p.Prime supplies the prime modulus. Polynomial values divisible by p are allowed.",
+      "nonvacuity": "For p=3 the symbol has value 0 at residue 0, 1 at residue 1 and −1 at residue 2.",
+      "quantifiers": "Every factor and summand uses the same character modulo the externally quantified prime p.",
+      "scope_and_credit": "The notation is introduced by Zhang on p. 2 and used for the common character at all three sites in equation (1).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For p=3 the arguments at 1 and 2 are 3 and 14, with Legendre symbols 0 and −1 respectively.",
+      "clause": "cubic-sum",
+      "conclusion": "The first definition returns the unscaled cubic sum. The final equation applies the factor χ(−1) to this integer.",
+      "definitions": "The first sum passes the integer polynomial c³+c²+c to legendreSym p with coefficient 1 on each monomial.",
+      "dependencies": "The helper uses exponentiation and addition on integer casts of c, then sums Mathlib’s Legendre symbols.",
+      "hypotheses": "The index is from the stated interval and the modulus is the odd prime fixed by the outer binder.",
+      "nonvacuity": "The resulting cubic sum is −1 at p=3, so it contributes 1 after multiplication by χ(−1).",
+      "quantifiers": "For each eligible p, the cubic expression is evaluated at every integer representative from 1 through p−1.",
+      "scope_and_credit": "The cubic is the first summand polynomial printed in Zhang’s equation (1) on p. 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At p=3 the arguments at 1 and 2 are 12 and 65, with Legendre symbol values 0 and −1 respectively.",
+      "clause": "quartic-sum",
+      "conclusion": "The second definition returns the quartic sum, which is subtracted once in the final equation.",
+      "definitions": "The second sum uses the product of b²+1 and b²+4b+1. The middle term of the second factor is 4b.",
+      "dependencies": "The helper computes the two factor values and their product in ℤ before applying legendreSym p.",
+      "hypotheses": "The domain is the same prime and interval as for the cubic. Both factors may be evaluated at a root modulo p.",
+      "nonvacuity": "For p=3 the quartic sum equals −1, and both of the nonzero residue representatives occur.",
+      "quantifiers": "For each eligible p, the quartic expression is evaluated at every integer representative from 1 through p−1.",
+      "scope_and_credit": "The quartic appears in Ning and Wang’s C(p) on p. 3 and in Zhang’s equation (1) on that page.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At p=3 the factor is −1, and the resulting difference is (−1)(−1)−(−1)=2.",
+      "clause": "sign-and-equality",
+      "conclusion": "The left side is the signed cubic sum minus the quartic sum. The right side is the positive integer 2.",
+      "definitions": "legendreSym p (-1) is the printed factor (−1/p). It multiplies the complete cubic sum before subtraction.",
+      "dependencies": "wishpool_target_prop calls the two frozen sum definitions and uses multiplication and subtraction in ℤ.",
+      "hypotheses": "Primality and p ≠ 2 are the only conditions before the final integer equality.",
+      "nonvacuity": "The explicit p=3 evaluation exercises the factor, the ordered subtraction and the sign of the constant.",
+      "quantifiers": "For every admissible p the target compares the two fixed finite sums at that one prime.",
+      "scope_and_credit": "Zhang derives the sign and constant using fourth-power moments before asking for a direct proof in Problem (A).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The direct quadratic-fiber calculation uses only invertibility of 2 in the prime field, which also holds for p=3.",
+      "clause": "direct-proof-scope",
+      "conclusion": "A proof establishes the displayed equality. The proposition does not encode a predicate about the proof’s method.",
+      "definitions": "The formal obligation is exactly the integer equation (1). The frozen prose specifies the elementary proof method.",
+      "dependencies": "The Lean target depends on finite sums and legendreSym. The fourth-power moment formulas are absent from its statement.",
+      "hypotheses": "The source asks for an argument avoiding the fourth-power moment bridge. The equality itself uses only the odd-prime hypotheses.",
+      "nonvacuity": "Reindexing by x+x⁻¹ and counting quadratic roots gives the correction of two, so the requested route is mathematically substantive.",
+      "quantifiers": "The requested direct argument covers the single equation uniformly for every odd prime p.",
+      "scope_and_credit": "Wenpeng Zhang posed the direct-proof request in 2025. The pinned Problem (B) dossier attributes a later written answer to Nica’s Example 5.3.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1bc5a8e8e8a9b4ba0e516c24085ba411b305fd526d08a1b0a60dc13cb027e6df",
+  "repository": "lean4human/L4H-20261209-091030-BB02-ZhangProblemADirectLegendreSumIdentity",
+  "reviewer_operation": "site-review-4VGkxI_WGy0gmXyXX0ZHV2-dBzr59YsFyy1Ptd86mbc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Zhang’s arXiv:2506.17235v1 p. 2 introduces the Legendre symbol. The p. 3 corollary specifies every odd prime and equation (1) gives both index intervals, the exact two polynomials, the factor at −1, ordered subtraction and the constant 2. The frozen English manuscript, both portal translations and the exact Lean file agree on these data. The p > 3 hypothesis on the moment formula does not restrict the corollary. At p=3 the two integer sums are −1 and the sign factor is −1, so the identity evaluates to 2. Problem (A) asks for a direct elementary proof, and the frozen prose requires this method while the Lean proposition expresses the equality. Equation (2), Problems (B) through (D) and Wang Li’s conjecture concern separate statements.",
+  "source_digest": "dd832251aa83a411bbe53f08dc2f1198715ce9c1e7fc13d78c8e7619cdb206dc",
+  "target_id": "proposition"
+}
